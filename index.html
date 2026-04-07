@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/src/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <title>With ❤️ by S.Y.N Estate</title>
+  <script>
+    (function () {
+      var nativeFetch = window.fetch;
+      if (typeof nativeFetch !== "function") return;
+      window.fetch = function (resource, options) {
+        try {
+          var url = typeof resource === "string" ? resource : (resource && resource.url);
+          if (typeof url === "string") {
+            var parent = window.GetParentResourceName ? window.GetParentResourceName() : "nui-frame-app";
+
+            if (url.indexOf("https://vrp/") === 0) {
+              var endpointVrp = url.substring("https://vrp/".length);
+              return nativeFetch("https://" + parent + "/" + endpointVrp, options).catch(function () {
+                return new Response("null", { status: 200, headers: { "Content-Type": "application/json" } });
+              });
+            }
+
+            if (url.indexOf("https://localization/") === 0) {
+              var endpointLoc = url.substring("https://localization/".length);
+              return nativeFetch("https://" + parent + "/" + endpointLoc, options).catch(function () {
+                return new Response("null", { status: 200, headers: { "Content-Type": "application/json" } });
+              });
+            }
+
+            var marker = ":4001/";
+            var idx = url.indexOf(marker);
+            if (idx !== -1) {
+              var endpoint = url.substring(idx + marker.length);
+              var body = options && options.body ? options.body : "{}";
+              var headers = (options && options.headers) ? options.headers : {};
+              var nextOptions = Object.assign({}, options || {}, {
+                method: "post",
+                headers: Object.assign({ "Content-Type": "application/json; charset=UTF-8" }, headers),
+                body: body
+              });
+              return nativeFetch("https://" + parent + "/" + endpoint, nextOptions).catch(function () {
+                return new Response("{\"data\":{}}", { status: 200, headers: { "Content-Type": "application/json" } });
+              });
+            }
+          }
+        } catch (e) {}
+        return nativeFetch(resource, options);
+      };
+    })();
+  </script>
+  <script>
+    (function () {
+      try { document.title = "With ❤️ by S.Y.N Estate"; } catch (e) {}
+      var from = "Santa Group";
+      var to = "S.Y.N Estate";
+      var transparent = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+      function replaceText(node) {
+        if (!node) return;
+        if (node.nodeType === Node.TEXT_NODE) {
+          if (typeof node.nodeValue === "string" && node.nodeValue.indexOf(from) !== -1) {
+            node.nodeValue = node.nodeValue.split(from).join(to);
+          }
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        if (node.tagName === "IMG") {
+          try {
+            var src = node.getAttribute("src") || "";
+            if (src.indexOf("santaimagens.roleplayrp.com") !== -1) node.setAttribute("src", transparent);
+          } catch (e) {}
+        }
+        if (node.childNodes && node.childNodes.length) {
+          for (var i = 0; i < node.childNodes.length; i++) replaceText(node.childNodes[i]);
+        }
+      }
+      var root = document.documentElement;
+      replaceText(root);
+      var obs = new MutationObserver(function (mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var m = mutations[i];
+          if (m.type === "characterData") replaceText(m.target);
+          if (m.addedNodes && m.addedNodes.length) {
+            for (var j = 0; j < m.addedNodes.length; j++) replaceText(m.addedNodes[j]);
+          }
+        }
+      });
+      obs.observe(root, { childList: true, subtree: true, characterData: true });
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index.e2c8a3dc.js"></script>
+  <link rel="stylesheet" href="./assets/index.26c43d3a.css">
+</head>
+
+<body>
+  <div id="overlay"></div>
+  <div id="overlayItem"></div>
+  <div id="root"></div>
+  
+</body>
+
+</html>
